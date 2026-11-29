@@ -1,241 +1,8 @@
 {% extends 'CELLRGrocery_app/base.html' %}
+{% load static %}
 {% block title %}Dashboard - CELL-R Grocery{% endblock %}
 {% block page_title %}Store Overview{% endblock %}
 
-{% block extra_css %}
-<style>
-    .kpi-card {
-        background: #ffffff;
-        border: 1px solid #e6eef5;
-        border-radius: 20px;
-        padding: 1.25rem 1.35rem;
-        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.75rem;
-        height: 100%;
-        transition: transform 0.16s ease, box-shadow 0.16s ease;
-    }
-
-    .kpi-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 22px rgba(74, 168, 235, 0.14);
-    }
-
-    .kpi-icon {
-        width: 46px;
-        height: 46px;
-        border-radius: 14px;
-        background: #e6f4fe;
-        color: #4aa8eb;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.3rem;
-        flex-shrink: 0;
-    }
-
-    .kpi-icon.warn {
-        background: #fffbeb;
-        color: #f59e0b;
-    }
-
-    .kpi-icon.credit {
-        background: #fef2f2;
-        color: #ef4444;
-    }
-
-    .kpi-label {
-        font-size: 0.78rem;
-        font-weight: 600;
-        color: #64748b;
-        margin-bottom: 0.2rem;
-    }
-
-    .kpi-value {
-        font-size: 1.45rem;
-        font-weight: 700;
-        color: #1e293b;
-        letter-spacing: -0.02em;
-        line-height: 1.15;
-    }
-
-    .kpi-sub {
-        font-size: 0.73rem;
-        color: #94a3b8;
-        margin-top: 0.25rem;
-    }
-
-    .dash-panel {
-        background: #ffffff;
-        border: 1px solid #e6eef5;
-        border-radius: 20px;
-        padding: 1.45rem;
-        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
-        height: 100%;
-    }
-
-    .panel-icon-box {
-        width: 38px;
-        height: 38px;
-        border-radius: 12px;
-        background: #e6f4fe;
-        color: #4aa8eb;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.15rem;
-        flex-shrink: 0;
-    }
-
-    /* Recent Transactions Row-Cards */
-    .tx-row-card {
-        background: #ffffff;
-        border: 1px solid #eaf0f6;
-        border-radius: 16px;
-        padding: 0.85rem 1.1rem;
-        margin-bottom: 0.65rem;
-        display: grid;
-        grid-template-columns: 2fr 1.1fr 1.1fr auto;
-        align-items: center;
-        gap: 0.85rem;
-        transition: all 0.18s ease;
-    }
-
-    .tx-row-card:hover {
-        background: #4aa8eb;
-        border-color: #4aa8eb;
-        color: #ffffff;
-        transform: translateY(-1px);
-        box-shadow: 0 8px 20px rgba(74, 168, 235, 0.24);
-    }
-
-    .tx-thumb {
-        width: 40px;
-        height: 40px;
-        border-radius: 12px;
-        background: #f1f6fa;
-        color: #4aa8eb;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.1rem;
-        flex-shrink: 0;
-        transition: all 0.18s ease;
-    }
-
-    .tx-row-card:hover .tx-thumb {
-        background: rgba(255, 255, 255, 0.22);
-        color: #ffffff;
-    }
-
-    .micro-label {
-        font-size: 0.72rem;
-        color: #64748b;
-        margin-bottom: 2px;
-        transition: color 0.18s ease;
-    }
-
-    .micro-value {
-        font-size: 0.9rem;
-        font-weight: 700;
-        color: #1e293b;
-        transition: color 0.18s ease;
-    }
-
-    .tx-row-card:hover .micro-label {
-        color: rgba(255, 255, 255, 0.85);
-    }
-
-    .tx-row-card:hover .micro-value,
-    .tx-row-card:hover .tx-title {
-        color: #ffffff;
-    }
-
-    .status-dot-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.4rem;
-        font-size: 0.76rem;
-        font-weight: 600;
-        padding: 0.34rem 0.75rem;
-        border-radius: 999px;
-    }
-
-    .status-dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-    }
-
-    .pay-cash { color: #16a34a; background: #f0fdf4; }
-    .pay-cash .status-dot { background: #16a34a; }
-
-    .pay-utang { color: #d97706; background: #fffbeb; }
-    .pay-utang .status-dot { background: #f59e0b; }
-
-    /* Quick Action Row Links */
-    .quick-action-card {
-        background: #f8fbfe;
-        border: 1px solid #e6eef5;
-        border-radius: 15px;
-        padding: 0.85rem 1rem;
-        margin-bottom: 0.65rem;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        text-decoration: none;
-        color: #1e293b;
-        transition: all 0.16s ease;
-    }
-
-    .quick-action-card:hover {
-        background: #4aa8eb;
-        border-color: #4aa8eb;
-        color: #ffffff;
-        transform: translateX(3px);
-        box-shadow: 0 6px 16px rgba(74, 168, 235, 0.24);
-    }
-
-    .quick-action-card:hover .text-muted {
-        color: rgba(255, 255, 255, 0.85) !important;
-    }
-
-    .quick-action-card:hover .qa-icon {
-        background: rgba(255, 255, 255, 0.22);
-        color: #ffffff;
-    }
-
-    .qa-icon {
-        width: 38px;
-        height: 38px;
-        border-radius: 11px;
-        background: #e6f4fe;
-        color: #4aa8eb;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.05rem;
-        flex-shrink: 0;
-        transition: all 0.16s ease;
-    }
-
-    .alert-banner-box {
-        background: #f4f8fb;
-        border: 1px solid #e6eef5;
-        border-radius: 16px;
-        padding: 1rem 1.1rem;
-        margin-top: 1rem;
-    }
-
-    @media (max-width: 768px) {
-        .tx-row-card {
-            grid-template-columns: 1fr 1fr;
-        }
-    }
-</style>
-{% endblock %}
 
 {% block content %}
 <!-- Top 4 KPI Summary Cards -->
@@ -373,7 +140,7 @@
                     <div class="qa-icon"><i class="bi bi-cart-check"></i></div>
                     <div>
                         <div class="fw-bold small">Open POS Terminal</div>
-                        <div class="text-muted" style="font-size: 0.74rem;">Scan barcodes & create customer bill</div>
+                        <div class="text-muted qa-sub">Scan barcodes & create customer bill</div>
                     </div>
                 </div>
                 <i class="bi bi-chevron-right small"></i>
@@ -384,7 +151,7 @@
                     <div class="qa-icon"><i class="bi bi-box-seam"></i></div>
                     <div>
                         <div class="fw-bold small">Check Product Inventory</div>
-                        <div class="text-muted" style="font-size: 0.74rem;">Search prices & available stock</div>
+                        <div class="text-muted qa-sub">Search prices & available stock</div>
                     </div>
                 </div>
                 <i class="bi bi-chevron-right small"></i>
@@ -395,7 +162,7 @@
                     <div class="qa-icon"><i class="bi bi-journal-check"></i></div>
                     <div>
                         <div class="fw-bold small">Utang / Credit Ledger</div>
-                        <div class="text-muted" style="font-size: 0.74rem;">View balances & record payments</div>
+                        <div class="text-muted qa-sub">View balances & record payments</div>
                     </div>
                 </div>
                 <i class="bi bi-chevron-right small"></i>
@@ -407,7 +174,7 @@
                     <div class="qa-icon"><i class="bi bi-truck"></i></div>
                     <div>
                         <div class="fw-bold small">Record Stock-In Delivery</div>
-                        <div class="text-muted" style="font-size: 0.74rem;">Restock items from suppliers</div>
+                        <div class="text-muted qa-sub">Restock items from suppliers</div>
                     </div>
                 </div>
                 <i class="bi bi-chevron-right small"></i>
@@ -418,7 +185,7 @@
                     <div class="qa-icon"><i class="bi bi-bar-chart-line"></i></div>
                     <div>
                         <div class="fw-bold small">View Sales Analytics</div>
-                        <div class="text-muted" style="font-size: 0.74rem;">7-day charts & CSV export</div>
+                        <div class="text-muted qa-sub">7-day charts & CSV export</div>
                     </div>
                 </div>
                 <i class="bi bi-chevron-right small"></i>
@@ -429,9 +196,9 @@
             <div class="alert-banner-box">
                 <div class="d-flex justify-content-between align-items-center mb-1">
                     <span class="fw-bold small"><i class="bi bi-bell text-warning me-1"></i>Inventory Watch</span>
-                    <span class="badge rounded-pill" style="background: #e6f4fe; color: #2b8fd9;">{{ low_stock_count }} Alert{{ low_stock_count|pluralize }}</span>
+                    <span class="badge rounded-pill watch-badge">{{ low_stock_count }} Alert{{ low_stock_count|pluralize }}</span>
                 </div>
-                <p class="text-muted mb-2" style="font-size: 0.76rem;">
+                <p class="text-muted mb-2 watch-desc">
                     {% if low_stock_count > 0 %}
                         {{ low_stock_count }} product{{ low_stock_count|pluralize }} are at or below their low-stock threshold.
                     {% else %}
@@ -439,11 +206,11 @@
                     {% endif %}
                 </p>
                 {% if request.user.role == 'Administrator' or request.user.is_superuser %}
-                    <a href="{% url 'purchase_orders' %}" class="small fw-semibold text-decoration-none" style="color: #4aa8eb;">
+                    <a href="{% url 'purchase_orders' %}" class="small fw-semibold text-decoration-none watch-link">
                         Restock via Stock-In &rarr;
                     </a>
                 {% else %}
-                    <a href="{% url 'inventory_list' %}?status=Low+Stock" class="small fw-semibold text-decoration-none" style="color: #4aa8eb;">
+                    <a href="{% url 'inventory_list' %}?status=Low+Stock" class="small fw-semibold text-decoration-none watch-link">
                         View Low Stock List &rarr;
                     </a>
                 {% endif %}
