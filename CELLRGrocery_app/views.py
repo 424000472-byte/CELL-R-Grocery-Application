@@ -137,9 +137,10 @@ def pos_checkout(request):
                         'success': False,
                         'error': f"Insufficient stock for {product.product_name} (Available: {product.stock_quantity})."
                     }, status=400)
-                subtotal = product.selling_price * qty
+                unit_price = Decimal(str(product.selling_price))
+                subtotal = unit_price * qty
                 raw_total += subtotal
-                validated_items.append((product, qty, product.selling_price, subtotal))
+                validated_items.append((product, qty, unit_price, subtotal))
 
             total_amount = max(Decimal('0.00'), raw_total - discount)
 
@@ -172,7 +173,8 @@ def pos_checkout(request):
                 product.save()
 
             if payment_method == 'Utang' and customer:
-                customer.current_credit_balance += total_amount
+                current_bal = Decimal(str(customer.current_credit_balance or '0.00'))
+                customer.current_credit_balance = current_bal + total_amount
                 customer.save()
                 CreditRecord.objects.create(
                     customer=customer,
@@ -348,7 +350,8 @@ def utang_pay(request, customer_id):
         notes = request.POST.get('notes', 'Credit Payment')
         if payment > 0:
             with transaction.atomic():
-                customer.current_credit_balance = max(Decimal('0.00'), customer.current_credit_balance - payment)
+                current_bal = Decimal(str(customer.current_credit_balance or '0.00'))
+                customer.current_credit_balance = max(Decimal('0.00'), current_bal - payment)
                 customer.save()
                 status = 'Paid' if customer.current_credit_balance == 0 else 'Partial'
                 CreditRecord.objects.create(
